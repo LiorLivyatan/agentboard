@@ -11,9 +11,12 @@ export default function KanbanBoard({ cards, moveCard }) {
     const { active, over } = event
     if (!over) return
 
-    // ⚠️ BUG #3: passes active.id twice — the card ID is used as targetColumnId
+    // ⚠️ BUG #3: compares card id to column id — they never match, so nothing moves
+    // The card visually snaps back to its original column
     // Correct code: moveCard(active.id, over.id)
-    moveCard(active.id, active.id)
+    if (active.id === over.id) {
+      moveCard(active.id, over.id)
+    }
   }
 
   return (

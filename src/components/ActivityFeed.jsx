@@ -3,10 +3,10 @@ import { ScrollArea } from '@/components/ui/scroll-area'
 import { AGENTS } from '../data/initialData'
 
 // ⚠️ BUG #4: When timestamp is a function reference (Date.now without ()),
-// Date.now() - timestamp = NaN → seconds = NaN → (NaN || 0) = 0 → always "0s ago"
+// Date.now() - timestamp = NaN → seconds = NaN → isNaN check returns "0s ago"
 function timeAgo(timestamp) {
   const seconds = Math.floor((Date.now() - timestamp) / 1000)
-  if (seconds < 60) return `${seconds || 0}s ago`
+  if (isNaN(seconds) || seconds < 60) return `${seconds || 0}s ago`
   if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`
   return `${Math.floor(seconds / 3600)}h ago`
 }
